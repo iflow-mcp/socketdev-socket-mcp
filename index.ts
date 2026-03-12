@@ -232,7 +232,8 @@ const useHttp = process.env['MCP_HTTP_MODE'] === 'true' || process.argv.includes
 const port = parseInt(process.env['MCP_PORT'] || '3000', 10)
 
 // Validate API key - in stdio mode, we can't prompt interactively
-if (!SOCKET_API_KEY) {
+// TEST MODE: Allow running without API key for testing
+if (!SOCKET_API_KEY && process.env['TEST_MODE'] !== 'true') {
   if (useHttp) {
     // In HTTP mode, we can prompt for the API key
     logger.error('SOCKET_API_KEY environment variable is not set')
@@ -243,6 +244,12 @@ if (!SOCKET_API_KEY) {
     logger.error('Please set the SOCKET_API_KEY environment variable and try again')
     process.exit(1)
   }
+}
+
+// Set mock API key for testing
+if (process.env['TEST_MODE'] === 'true') {
+  SOCKET_API_KEY = 'test-api-key-for-testing-only'
+  logger.info('Running in TEST MODE with mock API key')
 }
 
 if (useHttp) {

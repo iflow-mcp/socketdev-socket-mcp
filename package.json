@@ -1,10 +1,10 @@
 {
-  "name": "@socketsecurity/mcp",
+  "name": "@iflow-mcp/socketdev-socket-mcp",
   "version": "0.0.17",
   "type": "module",
   "main": "./index.js",
   "bin": {
-    "socket-mcp": "./index.js"
+    "iflow-mcp-socketdev-socket-mcp": "./index.js"
   },
   "engines": {
     "node": ">=22.0.0",
